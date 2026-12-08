@@ -128,7 +128,7 @@
   /* Navigation */
   .nav-bar {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     background: #1f1f1f;
     border-bottom: 2px solid #7a7a7a;
   }
@@ -140,10 +140,10 @@
     border-right: 1px solid #555;
     padding: 10px 6px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: bold;
     cursor: pointer;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     transition: all 0.1s;
   }
 
@@ -164,6 +164,7 @@
   @media (max-width: 768px) {
     .main-grid { grid-template-columns: 1fr; }
     .nav-bar { grid-template-columns: repeat(2, 1fr); }
+    .nav-bar .nav-btn:last-child { grid-column: span 2; }
     .chrome-title { font-size: 36px; }
   }
 
@@ -238,6 +239,8 @@
   .card-header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 8px;
     border-bottom: 1px dashed #444;
     padding-bottom: 6px;
     margin-bottom: 8px;
@@ -298,6 +301,7 @@
     padding: 6px 10px;
     margin-top: 8px;
     font-size: 12px;
+    white-space: pre-line;
   }
 
   /* Forms & Buttons */
@@ -341,6 +345,21 @@
     background: linear-gradient(180deg, #757575 0%, #2e2e2e 100%);
   }
 
+  .del-btn {
+    background: #191919;
+    color: #ccc;
+    border: 1px solid #666;
+    padding: 2px 7px;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+  }
+
+  .del-btn:hover {
+    background: #333;
+    color: #fff;
+  }
+
   .footer {
     background: #141414;
     border-top: 1px solid #555;
@@ -370,16 +389,17 @@
   <!-- Scrolling News Ticker -->
   <div class="ticker-wrap">
     <div class="ticker-text">
-      +++ WELCOME TO PROJECT S NETWORK +++ ШӨНИЙН ЗАМЫН ДУЭЛЬ БОЛОН WHEELIE COMBO БҮРТГЭЛ НЭЭЛТТЭЙ +++ MONOCHROME CHROME PROTOCOL ACTIVE +++ ХЭРЭГЛЭГЧИЙН МЭДЭЭЛЭЛ LOCAL STORAGE ДЭЭР ХАДГАЛАГДАНА +++
+      +++ WELCOME TO PROJECT S NETWORK +++ ШӨНИЙН ЗАМЫН ДУЭЛЬ БОЛОН WHEELIE COMBO БҮРТГЭЛ НЭЭЛТТЭЙ +++ MONOCHROME CHROME PROTOCOL ACTIVE +++ PRIVATE OWNER LOGBOOK ENABLED +++
     </div>
   </div>
 
   <!-- Navigation Tabs -->
   <div class="nav-bar">
-    <button class="nav-btn active" onclick="switchTab('home', this)">[01] НҮҮР / BRIEFING</button>
-    <button class="nav-btn" onclick="switchTab('riders', this)">[02] RIDERS & GARAGE</button>
-    <button class="nav-btn" onclick="switchTab('duels', this)">[03] DUEL ARCHIVE</button>
-    <button class="nav-btn" onclick="switchTab('register', this)">[04] БҮРТГҮҮЛЭХ</button>
+    <button class="nav-btn active" onclick="switchTab('home', this)">[01] НҮҮР</button>
+    <button class="nav-btn" onclick="switchTab('riders', this)">[02] RIDERS</button>
+    <button class="nav-btn" onclick="switchTab('duels', this)">[03] DUELS</button>
+    <button class="nav-btn" onclick="switchTab('register', this)">[04] БҮРТГЭЛ</button>
+    <button class="nav-btn" onclick="switchTab('mylogs', this)">[05] MY LOGS</button>
   </div>
 
   <!-- Main Body Grid -->
@@ -442,8 +462,8 @@
               <td id="statDuels">0 MATCHES</td>
             </tr>
             <tr>
-              <td class="spec-label">ДҮРЭМ</td>
-              <td>ЗӨВХӨН ЧАДВАР, БАЛАНС, ТОНОГЛОЛ. ӨНГӨГҮЙ ХАР-ЦАГААН ПРОТОКОЛ.</td>
+              <td class="spec-label">МИНИЙ ТЭМДЭГЛЭЛ</td>
+              <td id="statMyLogs">0 ENTRIES</td>
             </tr>
           </table>
         </div>
@@ -486,7 +506,7 @@
           </div>
           <div class="form-group">
             <label>ӨРСӨЛДӨӨНИЙ ТАЙЛБАР & WHEELIE COMBO ДАРААЛАЛ</label>
-            <textarea id="dDesc" rows="3" placeholder="Хэрхэн өрсөлдсөн, wheelie хийхдээ ямар combo (One-hand -> Seat stand -> Scrape -> 180 pivot) хийснийг дэлгэрэнгүй бичнэ үү..."></textarea>
+            <textarea id="dDesc" rows="3" placeholder="Хэрхэн өрсөлдсөн, wheelie хийхдээ ямар combo хийснийг бичнэ үү..."></textarea>
           </div>
           <button class="chrome-btn" onclick="addDuel()">[ LOG DUEL RECORD ]</button>
         </div>
@@ -511,14 +531,63 @@
             <input type="text" id="rPower" placeholder="Жнь: ChiBattery 72V 51Ah + Torp TC500">
           </div>
           <div class="form-group">
-            <label>НЭМЭЛТ ТОНОГЛОЛ (SUSPENSION, BRAKES, SPROCKET)</label>
-            <textarea id="rMods" rows="2" placeholder="Жнь: Fox 40 урд амортизатор, Magura MT7 тоормос, 58T араа, ProTaper жолоо"></textarea>
+            <label>НЭМЭЛТ ТОНОГЛОЛ</label>
+            <textarea id="rMods" rows="2" placeholder="Жнь: Fox 40, Magura MT7, 58T араа"></textarea>
           </div>
           <div class="form-group">
-            <label>SURRON ЗУРАГ ОРУУЛАХ (АВТОМАТААР MONOCHROME БОЛНО)</label>
+            <label>SURRON ЗУРАГ ОРУУЛАХ</label>
             <input type="file" id="rImageFile" accept="image/*">
           </div>
           <button class="chrome-btn" onclick="registerRider()">[ REGISTER TO PROJECT S ]</button>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PRIVATE OWNER LOGBOOK (ONLY YOU) -->
+      <section id="mylogs" class="section">
+        <div class="section-title">// OWNER PRIVATE LOGBOOK [RESTRICTED]</div>
+
+        <!-- Lock Screen -->
+        <div id="ownerLockBox" class="card">
+          <div class="card-header"><span>[LOCKED] ЗӨВХӨН ЭЗЭНД ЗОРИУЛАГДСАН ДЭВТЭР</span></div>
+          <p style="margin-bottom:10px; font-size:12px;">
+            Энэ хэсэгт зөвхөн чи өөрөө хэзээ, хэдэн цагт, хаана дуэлдсэн эсвэл бэлтгэл хийсэн хувийн тэмдэглэлээ хөтөлнө. Нэвтрэхийн тулд PIN кодоо оруулна уу (анхных: <b>2001</b>).
+          </p>
+          <div class="form-group">
+            <label>OWNER PIN CODE</label>
+            <input type="password" id="pinInput" placeholder="PIN код бичих...">
+          </div>
+          <button class="chrome-btn" onclick="unlockOwner()">[ UNLOCK LOGBOOK ]</button>
+        </div>
+
+        <!-- Unlocked Workspace -->
+        <div id="ownerPanel" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <span>+ ШИНЭ ХУВИЙН ТЭМДЭГЛЭЛ БИЧИХ</span>
+              <button class="del-btn" onclick="lockOwner()">LOCK</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div class="form-group">
+                <label>ОГНОО & ЦАГ</label>
+                <input type="text" id="logDateTime" placeholder="Жнь: 2026-12-09 // 01:15">
+              </div>
+              <div class="form-group">
+                <label>ГАЗАР / БАЙРШИЛ</label>
+                <input type="text" id="logPlace" placeholder="Жнь: Зайсангийн тойрог">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>ГАРЧИГ / ТӨРӨЛ (DUEL / WHEELIE / TEST)</label>
+              <input type="text" id="logTitle" placeholder="Жнь: DUEL vs ARIGUN // 72V TEST">
+            </div>
+            <div class="form-group">
+              <label>ДЭЛГЭРЭНГҮЙ ТЭМДЭГЛЭЛ</label>
+              <textarea id="logNote" rows="4" placeholder="Хэдэн цагт таарсан, ямар зам байсан, хэн яаж явсан, ямар алдаа/амжилт гарсан бүгдийг өөртөө тэмдэглэ..."></textarea>
+            </div>
+            <button class="chrome-btn" onclick="addMyLog()">[ SAVE PRIVATE NOTE ]</button>
+          </div>
+
+          <div id="myLogsList"></div>
         </div>
       </section>
     </main>
@@ -531,7 +600,10 @@
 </div>
 
 <script>
-  // Default SVG placeholder in pure monochrome chrome
+  // ЭЗНИЙ НУУЦ PIN КОД (Хүссэнээрээ сольж болно)
+  const OWNER_PIN = "2001";
+  let isOwnerUnlocked = false;
+
   const defaultBikeSVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
       <rect width="300" height="200" fill="#0a0a0a"/>
@@ -543,7 +615,6 @@
     </svg>
   `);
 
-  // Initial Sample Data
   const defaultRiders = [
     {
       name: "TAKUMI_UB",
@@ -572,11 +643,10 @@
     }
   ];
 
-  // Load from LocalStorage
   let riders = JSON.parse(localStorage.getItem("projectS_riders")) || defaultRiders;
   let duels = JSON.parse(localStorage.getItem("projectS_duels")) || defaultDuels;
+  let myLogs = JSON.parse(localStorage.getItem("projectS_myLogs")) || [];
 
-  // Navigation Switcher
   function switchTab(tabId, btn) {
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -584,12 +654,83 @@
     btn.classList.add("active");
   }
 
-  // Render All Data
+  function unlockOwner() {
+    const val = document.getElementById("pinInput").value.trim();
+    if (val === OWNER_PIN) {
+      isOwnerUnlocked = true;
+      document.getElementById("ownerLockBox").style.display = "none";
+      document.getElementById("ownerPanel").style.display = "block";
+      document.getElementById("pinInput").value = "";
+      renderMyLogs();
+    } else {
+      alert("PIN КОД БУРУУ БАЙНА!");
+    }
+  }
+
+  function lockOwner() {
+    isOwnerUnlocked = false;
+    document.getElementById("ownerPanel").style.display = "none";
+    document.getElementById("ownerLockBox").style.display = "block";
+  }
+
+  function addMyLog() {
+    if (!isOwnerUnlocked) return;
+    const now = new Date();
+    const fallbackStamp = `${now.toISOString().split("T")[0]} // ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+    const datetime = document.getElementById("logDateTime").value.trim() || fallbackStamp;
+    const place = document.getElementById("logPlace").value.trim() || "UNSPECIFIED SECTOR";
+    const title = document.getElementById("logTitle").value.trim() || "FIELD ENTRY";
+    const note = document.getElementById("logNote").value.trim();
+
+    if (!note) {
+      alert("Тэмдэглэлийн агуулгаа бичнэ үү!");
+      return;
+    }
+
+    myLogs.unshift({ id: Date.now(), datetime, place, title, note });
+    localStorage.setItem("projectS_myLogs", JSON.stringify(myLogs));
+
+    document.getElementById("logDateTime").value = "";
+    document.getElementById("logPlace").value = "";
+    document.getElementById("logTitle").value = "";
+    document.getElementById("logNote").value = "";
+
+    renderAll();
+    renderMyLogs();
+  }
+
+  function deleteMyLog(id) {
+    if (!isOwnerUnlocked) return;
+    myLogs = myLogs.filter(item => item.id !== id);
+    localStorage.setItem("projectS_myLogs", JSON.stringify(myLogs));
+    renderAll();
+    renderMyLogs();
+  }
+
+  function renderMyLogs() {
+    const container = document.getElementById("myLogsList");
+    if (!myLogs.length) {
+      container.innerHTML = `<div class="card" style="text-align:center; color:#aaa;">ОДООГООР ХУВИЙН ТЭМДЭГЛЭЛ БАЙХГҮЙ БАЙНА.</div>`;
+      return;
+    }
+
+    container.innerHTML = myLogs.map(item => `
+      <div class="card">
+        <div class="card-header">
+          <span>${escapeHTML(item.datetime)} // ${escapeHTML(item.place)}</span>
+          <button class="del-btn" onclick="deleteMyLog(${item.id})">[DEL]</button>
+        </div>
+        <div style="font-weight:bold; margin-bottom:6px;">>> ${escapeHTML(item.title)}</div>
+        <div class="combo-box">${escapeHTML(item.note)}</div>
+      </div>
+    `).join("");
+  }
+
   function renderAll() {
     document.getElementById("statRiders").innerText = riders.length + " RIDERS";
     document.getElementById("statDuels").innerText = duels.length + " MATCHES";
+    document.getElementById("statMyLogs").innerText = myLogs.length + " ENTRIES";
 
-    // Render Riders
     const ridersList = document.getElementById("ridersList");
     ridersList.innerHTML = riders.map((r, idx) => `
       <div class="card">
@@ -608,7 +749,6 @@
       </div>
     `).join("");
 
-    // Render Duels
     const duelsHTML = duels.map((d, idx) => `
       <div class="card">
         <div class="card-header">
@@ -621,10 +761,8 @@
           <span>${escapeHTML(d.rider2)}</span>
         </div>
         <div><b>WINNER:</b> ${escapeHTML(d.winner)}</div>
-        <div class="combo-box">
-          <b>LOG & WHEELIE COMBO:</b><br>
-          ${escapeHTML(d.desc)}
-        </div>
+        <div class="combo-box"><b>LOG & WHEELIE COMBO:</b>
+${escapeHTML(d.desc)}</div>
       </div>
     `).join("");
 
@@ -632,7 +770,6 @@
     document.getElementById("latestDuelPreview").innerHTML = duels.length > 0 ? duelsHTML.split('</div>\n    ').slice(0,1).join('') : "";
   }
 
-  // Register New Rider
   function registerRider() {
     const name = document.getElementById("rName").value.trim().toUpperCase();
     const model = document.getElementById("rModel").value.trim();
@@ -669,7 +806,6 @@
     }
   }
 
-  // Add Duel Log
   function addDuel() {
     const rider1 = document.getElementById("dRider1").value.trim().toUpperCase();
     const rider2 = document.getElementById("dRider2").value.trim().toUpperCase();
@@ -701,7 +837,6 @@
     renderAll();
   }
 
-  // Sprocket Speed Calculator
   function calcSpeed() {
     const val = document.getElementById("sprocketSelect").value;
     const map = {
@@ -713,7 +848,6 @@
     document.getElementById("calcResult").innerHTML = map[val];
   }
 
-  // Shoutbox
   function addShout() {
     const input = document.getElementById("shoutInput");
     const msg = input.value.trim();
@@ -726,7 +860,6 @@
     input.value = "";
   }
 
-  // Simple WebAudio Dark Synth BGM (No external audio files needed)
   let audioCtx = null;
   let bgmInterval = null;
   let isPlaying = false;
@@ -760,7 +893,6 @@
     }, 250);
   }
 
-  // Hit Counter Increment
   let hits = parseInt(localStorage.getItem("projectS_hits") || "4829") + 1;
   localStorage.setItem("projectS_hits", hits);
   document.getElementById("hitCounter").innerText = String(hits).padStart(6, "0");
