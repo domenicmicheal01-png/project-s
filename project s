@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT S // SURRON UNDERGROUND ARCHIVE [EST. 2001]</title>
+<style>
+  /* ================= Y2K CHROME / MONOCHROME THEME ================= */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #666 #111;
+  }
+
+  body {
+    background-color: #050505;
+    background-image: 
+      radial-gradient(circle at 50% 0%, #1d1d1d 0%, #050505 75%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px);
+    color: #ffffff;
+    font-family: "Courier New", Courier, "Lucida Console", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 12px;
+  }
+
+  /* CRT Scanline overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 3px;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    border: 2px solid #7a7a7a;
+    background: #0d0d0d;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.08), inset 0 0 15px #000;
+  }
+
+  /* Metallic Chrome Gradient Header */
+  .top-bar {
+    background: linear-gradient(180deg, #3b3b3b 0%, #1a1a1a 48%, #0a0a0a 52%, #262626 100%);
+    border-bottom: 2px solid #8c8c8c;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    margin-right: 6px;
+    animation: blink 1.2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.15; }
+  }
+
+  .hero-banner {
+    padding: 24px 16px;
+    text-align: center;
+    background: linear-gradient(135deg, #141414 0%, #080808 50%, #1b1b1b 100%);
+    border-bottom: 1px solid #4d4d4d;
+    position: relative;
+  }
+
+  .chrome-title {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 52px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #ffffff 0%, #999999 45%, #2b2b2b 52%, #e6e6e6 85%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 3px 0px #000) drop-shadow(0px 0px 10px rgba(255,255,255,0.25));
+    font-style: italic;
+  }
+
+  .sub-banner {
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #cccccc;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    display: inline-block;
+    padding: 3px 16px;
+  }
+
+  /* Marquee Ticker */
+  .ticker-wrap {
+    background: #141414;
+    border-bottom: 2px solid #595959;
+    padding: 4px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 24s linear infinite;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  @keyframes marquee {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+  }
+
+  /* Navigation */
+  .nav-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #1f1f1f;
+    border-bottom: 2px solid #7a7a7a;
+  }
+
+  .nav-btn {
+    background: linear-gradient(180deg, #333333 0%, #141414 100%);
+    color: #ffffff;
+    border: none;
+    border-right: 1px solid #555;
+    padding: 10px 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.1s;
+  }
+
+  .nav-btn:last-child { border-right: none; }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: linear-gradient(180deg, #6e6e6e 0%, #2b2b2b 100%);
+    box-shadow: inset 0 0 8px rgba(255,255,255,0.4);
+  }
+
+  /* Main Layout Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 540px;
+  }
+
+  @media (max-width: 768px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .nav-bar { grid-template-columns: repeat(2, 1fr); }
+    .chrome-title { font-size: 36px; }
+  }
+
+  /* Left Sidebar */
+  .sidebar {
+    background: #111111;
+    border-right: 1px solid #4d4d4d;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .side-box {
+    border: 1px solid #595959;
+    background: #0a0a0a;
+  }
+
+  .side-header {
+    background: linear-gradient(90deg, #383838, #181818);
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    border-bottom: 1px solid #595959;
+    letter-spacing: 1px;
+  }
+
+  .side-body {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .hit-counter {
+    background: #000;
+    border: 1px inset #666;
+    padding: 4px 8px;
+    text-align: center;
+    font-size: 16px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-top: 4px;
+  }
+
+  /* Content Area */
+  .content-area {
+    padding: 16px;
+    background: #0c0c0c;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    background: linear-gradient(90deg, #2e2e2e 0%, #0c0c0c 100%);
+    border-left: 4px solid #ffffff;
+    border-bottom: 1px solid #444;
+    padding: 6px 10px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+  }
+
+  /* Cards & Tables */
+  .card {
+    border: 1px solid #4d4d4d;
+    background: #121212;
+    margin-bottom: 14px;
+    padding: 12px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #444;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+
+  .rider-grid {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .rider-grid { grid-template-columns: 1fr; }
+  }
+
+  .surron-img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border: 1px solid #777;
+    filter: grayscale(100%) contrast(130%) brightness(90%);
+    background: #000;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .spec-table td {
+    border: 1px solid #333;
+    padding: 4px 8px;
+  }
+
+  .spec-label {
+    background: #1a1a1a;
+    width: 130px;
+    font-weight: bold;
+  }
+
+  /* Duel Box */
+  .duel-vs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1b1b1b;
+    border: 1px solid #555;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+
+  .combo-box {
+    background: #080808;
+    border-left: 2px solid #888;
+    padding: 6px 10px;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  /* Forms & Buttons */
+  .form-group { margin-bottom: 10px; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 3px;
+    letter-spacing: 1px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: #050505;
+    border: 1px solid #666;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #ffffff;
+    background: #111;
+  }
+
+  .chrome-btn {
+    background: linear-gradient(180deg, #525252 0%, #1c1c1c 100%);
+    color: #ffffff;
+    border: 1px solid #999;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+
+  .chrome-btn:hover {
+    background: linear-gradient(180deg, #757575 0%, #2e2e2e 100%);
+  }
+
+  .footer {
+    background: #141414;
+    border-top: 1px solid #555;
+    text-align: center;
+    padding: 8px;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Top System Bar -->
+  <div class="top-bar">
+    <div><span class="status-dot"></span>SYSTEM: ONLINE // SERVER: UB-NODE-01</div>
+    <div>
+      <button class="chrome-btn" style="padding:2px 8px; font-size:10px;" onclick="toggleBGM()" id="bgmBtn">BGM: OFF</button>
+    </div>
+  </div>
+
+  <!-- Hero Banner -->
+  <div class="hero-banner">
+    <div class="chrome-title">PROJECT S</div>
+    <div class="sub-banner">SURRON STREET & WHEELIE SYNDICATE // EST. 2001</div>
+  </div>
+
+  <!-- Scrolling News Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-text">
+      +++ WELCOME TO PROJECT S NETWORK +++ ШӨНИЙН ЗАМЫН ДУЭЛЬ БОЛОН WHEELIE COMBO БҮРТГЭЛ НЭЭЛТТЭЙ +++ MONOCHROME CHROME PROTOCOL ACTIVE +++ ХЭРЭГЛЭГЧИЙН МЭДЭЭЛЭЛ LOCAL STORAGE ДЭЭР ХАДГАЛАГДАНА +++
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-bar">
+    <button class="nav-btn active" onclick="switchTab('home', this)">[01] НҮҮР / BRIEFING</button>
+    <button class="nav-btn" onclick="switchTab('riders', this)">[02] RIDERS & GARAGE</button>
+    <button class="nav-btn" onclick="switchTab('duels', this)">[03] DUEL ARCHIVE</button>
+    <button class="nav-btn" onclick="switchTab('register', this)">[04] БҮРТГҮҮЛЭХ</button>
+  </div>
+
+  <!-- Main Body Grid -->
+  <div class="main-grid">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="side-box">
+        <div class="side-header">// ACCESS COUNTER</div>
+        <div class="side-body">
+          <div>TOTAL VISITORS:</div>
+          <div class="hit-counter" id="hitCounter">004829</div>
+        </div>
+      </div>
+
+      <div class="side-box">
+        <div class="side-header">// SPROCKET & SPEED CALC</div>
+        <div class="side-body">
+          <div style="margin-bottom:4px;">Арын араа (шүд):</div>
+          <select id="sprocketSelect" onchange="calcSpeed()">
+            <option value="48">48T (Stock / Top Speed)</option>
+            <option value="54">54T (Street / Balanced)</option>
+            <option value="58" selected>58T (Wheelie Torque)</option>
+            <option value="64">64T (Stunt / Max Torque)</option>
+          </select>
+          <div id="calcResult" style="margin-top:6px; border-top:1px dashed #444; padding-top:4px;">
+            TOP SPEED: ~74 KM/H<br>TORQUE: HIGH [WHEELIE+]
+          </div>
+        </div>
+      </div>
+
+      <div class="side-box">
+        <div class="side-header">// SHOUTBOX (LIVE)</div>
+        <div class="side-body">
+          <div id="shoutList" style="max-height:140px; overflow-y:auto; margin-bottom:6px; border-bottom:1px solid #333; padding-bottom:4px;">
+            <div><b>[BATAA]</b> Маргааш шөнө 00:30 Зайсан?</div>
+            <div><b>[TEMUULEN]</b> 72V battery тавьсан, бэлэн.</div>
+          </div>
+          <input type="text" id="shoutInput" placeholder="Мессеж бичих..." style="margin-bottom:4px;">
+          <button class="chrome-btn" style="width:100%; padding:3px;" onclick="addShout()">SEND</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <main class="content-area">
+      <!-- SECTION 1: HOME -->
+      <section id="home" class="section active">
+        <div class="section-title">// PROJECT S // MISSION BRIEFING</div>
+        <div class="card">
+          <p style="margin-bottom:10px;">
+            <b>PROJECT S</b> бол Surron цахилгаан кросс болон гудамжны унаачдын хаалттай мэдээллийн сүлжээ юм. Энд унаачид өөрсдийн унааны тоноглол, батарей, контроллерын үзүүлэлтийг бүртгүүлж, шөнийн дуэль болон <b>Wheelie Combo</b> үзүүлбэрүүдийн түүхийг архивлана.
+          </p>
+          <table class="spec-table">
+            <tr>
+              <td class="spec-label">БҮРТГЭЛТЭЙ УНААЧ</td>
+              <td id="statRiders">0 RIDERS</td>
+            </tr>
+            <tr>
+              <td class="spec-label">НИЙТ ДУЭЛЬ</td>
+              <td id="statDuels">0 MATCHES</td>
+            </tr>
+            <tr>
+              <td class="spec-label">ДҮРЭМ</td>
+              <td>ЗӨВХӨН ЧАДВАР, БАЛАНС, ТОНОГЛОЛ. ӨНГӨГҮЙ ХАР-ЦАГААН ПРОТОКОЛ.</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="section-title">// СҮҮЛИЙН ДУЭЛЬ МЭДЭЭ</div>
+        <div id="latestDuelPreview"></div>
+      </section>
+
+      <!-- SECTION 2: RIDERS & GARAGE -->
+      <section id="riders" class="section">
+        <div class="section-title">// REGISTERED RIDERS & SURRON SPECS</div>
+        <div id="ridersList"></div>
+      </section>
+
+      <!-- SECTION 3: DUEL ARCHIVE -->
+      <section id="duels" class="section">
+        <div class="section-title">// DUEL & WHEELIE COMBO LOGS</div>
+        
+        <div class="card">
+          <div class="card-header"><span>+ ШИНЭ ДУЭЛЬ БҮРТГЭХ</span></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label>RIDER 1 (НЭР)</label>
+              <input type="text" id="dRider1" placeholder="Жнь: TENGIS">
+            </div>
+            <div class="form-group">
+              <label>RIDER 2 (НЭР)</label>
+              <input type="text" id="dRider2" placeholder="Жнь: ANAR">
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label>БАЙРШИЛ / ЗАМ</label>
+              <input type="text" id="dLocation" placeholder="Жнь: Үндэсний Цэцэрлэгт Хүрээлэнгийн арын зам">
+            </div>
+            <div class="form-group">
+              <label>ЯЛАГЧ</label>
+              <input type="text" id="dWinner" placeholder="Жнь: TENGIS">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ӨРСӨЛДӨӨНИЙ ТАЙЛБАР & WHEELIE COMBO ДАРААЛАЛ</label>
+            <textarea id="dDesc" rows="3" placeholder="Хэрхэн өрсөлдсөн, wheelie хийхдээ ямар combo (One-hand -> Seat stand -> Scrape -> 180 pivot) хийснийг дэлгэрэнгүй бичнэ үү..."></textarea>
+          </div>
+          <button class="chrome-btn" onclick="addDuel()">[ LOG DUEL RECORD ]</button>
+        </div>
+
+        <div id="duelsList"></div>
+      </section>
+
+      <!-- SECTION 4: REGISTER PROFILE -->
+      <section id="register" class="section">
+        <div class="section-title">// CREATE RIDER PROFILE</div>
+        <div class="card">
+          <div class="form-group">
+            <label>УНААЧИЙН НЭР / CALLSIGN *</label>
+            <input type="text" id="rName" placeholder="Жнь: KIRA_LBX">
+          </div>
+          <div class="form-group">
+            <label>ХӨДӨЛГҮҮР / ЗАГВАР *</label>
+            <input type="text" id="rModel" placeholder="Жнь: Surron Light Bee X (2024)">
+          </div>
+          <div class="form-group">
+            <label>БАТАРЕЙ & КОНТРОЛЛЕР</label>
+            <input type="text" id="rPower" placeholder="Жнь: ChiBattery 72V 51Ah + Torp TC500">
+          </div>
+          <div class="form-group">
+            <label>НЭМЭЛТ ТОНОГЛОЛ (SUSPENSION, BRAKES, SPROCKET)</label>
+            <textarea id="rMods" rows="2" placeholder="Жнь: Fox 40 урд амортизатор, Magura MT7 тоормос, 58T араа, ProTaper жолоо"></textarea>
+          </div>
+          <div class="form-group">
+            <label>SURRON ЗУРАГ ОРУУЛАХ (АВТОМАТААР MONOCHROME БОЛНО)</label>
+            <input type="file" id="rImageFile" accept="image/*">
+          </div>
+          <button class="chrome-btn" onclick="registerRider()">[ REGISTER TO PROJECT S ]</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    PROJECT S ARCHIVE SYSTEM // BEST VIEWED AT 1024x768 // NO COLOR ALLOWED
+  </div>
+</div>
+
+<script>
+  // Default SVG placeholder in pure monochrome chrome
+  const defaultBikeSVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+      <rect width="300" height="200" fill="#0a0a0a"/>
+      <circle cx="70" cy="140" r="35" fill="none" stroke="#888" stroke-width="5"/>
+      <circle cx="230" cy="140" r="35" fill="none" stroke="#888" stroke-width="5"/>
+      <path d="M70 140 L125 85 L185 85 L230 140 M125 85 L105 55 M185 85 L195 50 L215 50" stroke="#fff" stroke-width="4" fill="none"/>
+      <rect x="125" y="92" width="45" height="32" fill="#333" stroke="#aaa" stroke-width="2"/>
+      <text x="150" y="26" fill="#fff" font-family="monospace" font-size="13" text-anchor="middle">[SURRON UNIT // NO PHOTO]</text>
+    </svg>
+  `);
+
+  // Initial Sample Data
+  const defaultRiders = [
+    {
+      name: "TAKUMI_UB",
+      model: "Surron Light Bee X",
+      power: "72V 45Ah + BAC4000 (12kW)",
+      mods: "KKE Tuned Suspension, 58T Sprocket, Magura MT5, Renthal Fatbar",
+      img: defaultBikeSVG
+    },
+    {
+      name: "RYOSUKE_S",
+      model: "Surron Ultra Bee",
+      power: "74V 55Ah + Torp TC1000",
+      mods: "21/18 Supermoto Wheels, Upgraded Brake Rotors, Custom Pegs",
+      img: defaultBikeSVG
+    }
+  ];
+
+  const defaultDuels = [
+    {
+      rider1: "TAKUMI_UB",
+      rider2: "RYOSUKE_S",
+      location: "Зайсан - Богд Уулын арын шулуун зам",
+      winner: "TAKUMI_UB",
+      date: "2026-12-05",
+      desc: "Гараанаас Ryosuke илүү хурдтай гарсан ч 300 метрийн дараа Takumi 65 км/ц хурдтай wheelie татаж гүйцэв. Wheelie Combo: [Clutch-up -> One-Hand Wave -> Seat Stand -> Fender Scrape -> Clean Drop]. Баланс алдалгүй 420 метр тасралтгүй явснаар ялалт байгуулсан."
+    }
+  ];
+
+  // Load from LocalStorage
+  let riders = JSON.parse(localStorage.getItem("projectS_riders")) || defaultRiders;
+  let duels = JSON.parse(localStorage.getItem("projectS_duels")) || defaultDuels;
+
+  // Navigation Switcher
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  // Render All Data
+  function renderAll() {
+    document.getElementById("statRiders").innerText = riders.length + " RIDERS";
+    document.getElementById("statDuels").innerText = duels.length + " MATCHES";
+
+    // Render Riders
+    const ridersList = document.getElementById("ridersList");
+    ridersList.innerHTML = riders.map((r, idx) => `
+      <div class="card">
+        <div class="card-header">
+          <span>UNIT #0${idx + 1} // ${escapeHTML(r.name)}</span>
+          <span>[VERIFIED]</span>
+        </div>
+        <div class="rider-grid">
+          <img src="${r.img || defaultBikeSVG}" class="surron-img" alt="Surron">
+          <table class="spec-table">
+            <tr><td class="spec-label">ЗАГВАР</td><td>${escapeHTML(r.model)}</td></tr>
+            <tr><td class="spec-label">POWER / ECU</td><td>${escapeHTML(r.power)}</td></tr>
+            <tr><td class="spec-label">ТОНОГЛОЛ</td><td>${escapeHTML(r.mods)}</td></tr>
+          </table>
+        </div>
+      </div>
+    `).join("");
+
+    // Render Duels
+    const duelsHTML = duels.map((d, idx) => `
+      <div class="card">
+        <div class="card-header">
+          <span>MATCH #0${duels.length - idx} // ${escapeHTML(d.location)}</span>
+          <span>${escapeHTML(d.date)}</span>
+        </div>
+        <div class="duel-vs">
+          <span>${escapeHTML(d.rider1)}</span>
+          <span>[ VS ]</span>
+          <span>${escapeHTML(d.rider2)}</span>
+        </div>
+        <div><b>WINNER:</b> ${escapeHTML(d.winner)}</div>
+        <div class="combo-box">
+          <b>LOG & WHEELIE COMBO:</b><br>
+          ${escapeHTML(d.desc)}
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("duelsList").innerHTML = duelsHTML;
+    document.getElementById("latestDuelPreview").innerHTML = duels.length > 0 ? duelsHTML.split('</div>\n    ').slice(0,1).join('') : "";
+  }
+
+  // Register New Rider
+  function registerRider() {
+    const name = document.getElementById("rName").value.trim().toUpperCase();
+    const model = document.getElementById("rModel").value.trim();
+    const power = document.getElementById("rPower").value.trim() || "Stock 60V";
+    const mods = document.getElementById("rMods").value.trim() || "Stock Configuration";
+    const fileInput = document.getElementById("rImageFile");
+
+    if (!name || !model) {
+      alert("Унаачийн нэр болон загварыг заавал оруулна уу!");
+      return;
+    }
+
+    const saveRider = (imgData) => {
+      riders.unshift({ name, model, power, mods, img: imgData });
+      localStorage.setItem("projectS_riders", JSON.stringify(riders));
+      document.getElementById("rName").value = "";
+      document.getElementById("rModel").value = "";
+      document.getElementById("rPower").value = "";
+      document.getElementById("rMods").value = "";
+      fileInput.value = "";
+      renderAll();
+      alert("ПРОФАЙЛ АМЖИЛТТАЙ БҮРТГЭГДЛЭЭ!");
+      switchTab("riders", document.querySelectorAll(".nav-btn")[1]);
+    };
+
+    if (fileInput.files && fileInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        saveRider(e.target.result);
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    } else {
+      saveRider(defaultBikeSVG);
+    }
+  }
+
+  // Add Duel Log
+  function addDuel() {
+    const rider1 = document.getElementById("dRider1").value.trim().toUpperCase();
+    const rider2 = document.getElementById("dRider2").value.trim().toUpperCase();
+    const location = document.getElementById("dLocation").value.trim();
+    const winner = document.getElementById("dWinner").value.trim().toUpperCase();
+    const desc = document.getElementById("dDesc").value.trim();
+
+    if (!rider1 || !rider2 || !desc) {
+      alert("Хоёр унаачийн нэр болон Wheelie Combo тайлбарыг оруулна уу!");
+      return;
+    }
+
+    const today = new Date().toISOString().split("T")[0];
+    duels.unshift({
+      rider1,
+      rider2,
+      location: location || "Unknown Street Sector",
+      winner: winner || "DRAW",
+      date: today,
+      desc
+    });
+
+    localStorage.setItem("projectS_duels", JSON.stringify(duels));
+    document.getElementById("dRider1").value = "";
+    document.getElementById("dRider2").value = "";
+    document.getElementById("dLocation").value = "";
+    document.getElementById("dWinner").value = "";
+    document.getElementById("dDesc").value = "";
+    renderAll();
+  }
+
+  // Sprocket Speed Calculator
+  function calcSpeed() {
+    const val = document.getElementById("sprocketSelect").value;
+    const map = {
+      "48": "TOP SPEED: ~82 KM/H<br>TORQUE: STOCK",
+      "54": "TOP SPEED: ~77 KM/H<br>TORQUE: MEDIUM+",
+      "58": "TOP SPEED: ~74 KM/H<br>TORQUE: HIGH [WHEELIE+]",
+      "64": "TOP SPEED: ~66 KM/H<br>TORQUE: EXTREME [STUNT]"
+    };
+    document.getElementById("calcResult").innerHTML = map[val];
+  }
+
+  // Shoutbox
+  function addShout() {
+    const input = document.getElementById("shoutInput");
+    const msg = input.value.trim();
+    if (!msg) return;
+    const list = document.getElementById("shoutList");
+    const div = document.createElement("div");
+    div.innerHTML = `<b>[GUEST]</b> ${escapeHTML(msg)}`;
+    list.appendChild(div);
+    list.scrollTop = list.scrollHeight;
+    input.value = "";
+  }
+
+  // Simple WebAudio Dark Synth BGM (No external audio files needed)
+  let audioCtx = null;
+  let bgmInterval = null;
+  let isPlaying = false;
+
+  function toggleBGM() {
+    const btn = document.getElementById("bgmBtn");
+    if (isPlaying) {
+      clearInterval(bgmInterval);
+      isPlaying = false;
+      btn.innerText = "BGM: OFF";
+      return;
+    }
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [110, 110, 130.81, 146.83, 110, 110, 164.81, 146.83];
+    let step = 0;
+    isPlaying = true;
+    btn.innerText = "BGM: ON";
+
+    bgmInterval = setInterval(() => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.22);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.23);
+      step++;
+    }, 250);
+  }
+
+  // Hit Counter Increment
+  let hits = parseInt(localStorage.getItem("projectS_hits") || "4829") + 1;
+  localStorage.setItem("projectS_hits", hits);
+  document.getElementById("hitCounter").innerText = String(hits).padStart(6, "0");
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    }[tag]));
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
