@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROJECT S // SURRON UNDERGROUND ARCHIVE [EST. 2026]</title>
+<title>PROJECT S // SURRON UNDERGROUND ARCHIVE [EST. 2001]</title>
 <style>
   /* ================= Y2K CHROME / MONOCHROME THEME ================= */
   * {
@@ -383,23 +383,23 @@
   <!-- Hero Banner -->
   <div class="hero-banner">
     <div class="chrome-title">PROJECT S</div>
-    <div class="sub-banner">SURRON STREET & WHEELIE SYNDICATE // EST. 2026</div>
+    <div class="sub-banner">SURRON STREET & WHEELIE SYNDICATE // EST. 2001</div>
   </div>
 
   <!-- Scrolling News Ticker -->
   <div class="ticker-wrap">
     <div class="ticker-text">
-      +++ WELCOME TO PROJECT S NETWORK +++ ШӨНИЙН ЗАМЫН DUEL БОЛОН WHEELIE COMBO БҮРТГЭЛ НЭЭЛТТЭЙ +++ MONOCHROME CHROME PROTOCOL ACTIVE +++ PRIVATE OWNER LOGBOOK ENABLED +++
+      +++ WELCOME TO PROJECT S NETWORK +++ ШӨНИЙН ЗАМЫН ДУЭЛЬ БОЛОН WHEELIE COMBO БҮРТГЭЛ НЭЭЛТТЭЙ +++ MONOCHROME CHROME PROTOCOL ACTIVE +++ PRIVATE OWNER LOGBOOK ENABLED +++
     </div>
   </div>
 
   <!-- Navigation Tabs -->
   <div class="nav-bar">
-    <button class="nav-btn active" onclick="switchTab('home', this)"> НҮҮР</button>
-    <button class="nav-btn" onclick="switchTab('riders', this)"> RIDERS</button>
-    <button class="nav-btn" onclick="switchTab('duels', this)"> DUELS</button>
-    <button class="nav-btn" onclick="switchTab('register', this)"> БҮРТГЭЛ</button>
-    <button class="nav-btn" onclick="switchTab('mylogs', this)">  MY LOGS</button>
+    <button class="nav-btn active" onclick="switchTab('home', this)">[01] НҮҮР</button>
+    <button class="nav-btn" onclick="switchTab('riders', this)">[02] RIDERS</button>
+    <button class="nav-btn" onclick="switchTab('duels', this)">[03] DUELS</button>
+    <button class="nav-btn" onclick="switchTab('register', this)">[04] БҮРТГЭЛ</button>
+    <button class="nav-btn" onclick="switchTab('mylogs', this)">[05] MY LOGS</button>
   </div>
 
   <!-- Main Body Grid -->
@@ -414,14 +414,28 @@
         </div>
       </div>
 
-    
+      <div class="side-box">
+        <div class="side-header">// SPROCKET & SPEED CALC</div>
+        <div class="side-body">
+          <div style="margin-bottom:4px;">Арын араа (шүд):</div>
+          <select id="sprocketSelect" onchange="calcSpeed()">
+            <option value="48">48T (Stock / Top Speed)</option>
+            <option value="54">54T (Street / Balanced)</option>
+            <option value="58" selected>58T (Wheelie Torque)</option>
+            <option value="64">64T (Stunt / Max Torque)</option>
+          </select>
+          <div id="calcResult" style="margin-top:6px; border-top:1px dashed #444; padding-top:4px;">
+            TOP SPEED: ~74 KM/H<br>TORQUE: HIGH [WHEELIE+]
+          </div>
+        </div>
+      </div>
 
       <div class="side-box">
         <div class="side-header">// SHOUTBOX (LIVE)</div>
         <div class="side-body">
           <div id="shoutList" style="max-height:140px; overflow-y:auto; margin-bottom:6px; border-bottom:1px solid #333; padding-bottom:4px;">
-            <div><b>[Uka]</b> Duel bnu sugaa</div>
-            <div><b>[Tuug]</b> Shay</div>
+            <div><b>[BATAA]</b> Маргааш шөнө 00:30 Зайсан?</div>
+            <div><b>[TEMUULEN]</b> 72V battery тавьсан, бэлэн.</div>
           </div>
           <input type="text" id="shoutInput" placeholder="Мессеж бичих..." style="margin-bottom:4px;">
           <button class="chrome-btn" style="width:100%; padding:3px;" onclick="addShout()">SEND</button>
@@ -436,7 +450,7 @@
         <div class="section-title">// PROJECT S // MISSION BRIEFING</div>
         <div class="card">
           <p style="margin-bottom:10px;">
-            <b>PROJECT S</b> бол Surron болон Кросс болон гудамжны унаачдын хаалттай мэдээллийн сүлжээ юм. Энд унаачид өөрсдийн унааны тоноглол , дуэль болон <b>Wheelie Combo</b> үзүүлбэрүүдийн түүхийг архивлана.
+            <b>PROJECT S</b> бол Surron болон кросс болон гудамжны унаачдын хаалттай мэдээллийн сүлжээ юм. Энд унаачид өөрсдийн унааны тоноглол, батарей, контроллерын үзүүлэлтийг бүртгүүлж, Duel болон <b>Wheelie Combo</b> үзүүлбэрүүдийн түүхийг архивлана.
           </p>
           <table class="spec-table">
             <tr>
@@ -513,12 +527,12 @@
             <input type="text" id="rModel" placeholder="Жнь: Surron Light Bee X (2024)">
           </div>
           <div class="form-group">
-            <label> ХЭЗЭЭНЭЭС УНАЖ БАЙГАА</label>
-            <input type="text" id="rPower" placeholder="Жнь: Өмнө жилээс">
+            <label>БАТАРЕЙ & КОНТРОЛЛЕР</label>
+            <input type="text" id="rPower" placeholder="Жнь: ChiBattery 72V 51Ah + Torp TC500">
           </div>
           <div class="form-group">
             <label>НЭМЭЛТ ТОНОГЛОЛ</label>
-            <textarea id="rMods" rows="2" placeholder="Жнь: Ultra brake, Magura MT7, 58T араа"></textarea>
+            <textarea id="rMods" rows="2" placeholder="Жнь: Fox 40, Magura MT7, 58T араа"></textarea>
           </div>
           <div class="form-group">
             <label>SURRON ЗУРАГ ОРУУЛАХ</label>
@@ -581,7 +595,7 @@
 
   <!-- Footer -->
   <div class="footer">
-    PROJECT S ARCHIVE SYSTEM // BEST VIEWED AT 1024x768 // #FOR THE FUTURE
+    PROJECT S ARCHIVE SYSTEM // BEST VIEWED AT 1024x768 // NO COLOR ALLOWED
   </div>
 </div>
 
@@ -603,29 +617,29 @@
 
   const defaultRiders = [
     {
-      name: "UKA",
-      model: "Surron Light Bee X 2024",
-      power: "60v 40Ah + Stock motor (5kW)",
-      mods: "New 2025 cont, Lt brake, Supermoto tire, Baja light",
-      img: https://www.icloud.com/iclouddrive/02chuMRe1L84xAgm6fRXk4G-w
+      name: "UKA_S",
+      model: "Surron Light Bee X",
+      power: "60V 40Ah + Stock Motor (6kW)",
+      mods: "Supermoto tire, 2025 controller, Lt Brake, Baja light",
+      img: defaultBikeSVG
     },
     {
-      name: "TUUG",
-      model: "Surron Light Bee X 2025",
+      name: "TUUG_S",
+      model: "Surron Light Bee X",
       power: "60V 40Ah + Stock motor",
       mods: "17/17 Supermoto Wheels, Upgraded Lt brake, Baja light",
-      img: 
+      img: defaultBikeSVG
     }
   ];
 
   const defaultDuels = [
     {
-      rider1: "UKA",
-      rider2: "TUUG",
-      location: "Сансар - Туннэлийн зам",
-      winner: "UKA",
+      rider1: "UKA_S",
+      rider2: "TUUG_S",
+      location: "SANSAR - TUNNEL BRIDGE ROAD",
+      winner: "UKA_S",
       date: "2026-10-11",
-      desc: "UKA Барианаас эхэлж гарсан.Ардаас нь TUUG гарсан .Wheelie Combo: [Clutch-up -> Seat Stand -> Fork lock -> Right solo -> Clean Drop]. Баланс алдалгүй явснаар ялалт байгуулав."
+      desc: "Гараанаас UKA илүү хурдтай гарсан, дараа нь TUUG гарсан . Wheelie Combo: [Clutch-up -> Subframe Lock -> Right solo -> Clean Drop]. Баланс алдалгүй явснаар ялалт байгуулсан."
     }
   ];
 
